@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat Application with Bot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="chat-container">
+    <div class="chat-header">
+      <h2>🤖 Chat Bot</h2>
+      <p>Online</p>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="message received">
+        <p>Hello! I am your chat bot 🤖</p>
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" id="messageInput" placeholder="Type your message..." />
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const sendBtn = document.getElementById("sendBtn");
+    const messageInput = document.getElementById("messageInput");
+    const chatMessages = document.getElementById("chatMessages");
+
+    const botReplies = [
+      "Interesting! 🤔",
+      "Tell me more 😊",
+      "I understand 👍",
+      "That sounds cool 😎",
+      "Can you explain more?",
+      "Nice to hear that! 🎉",
+      "I'm just a bot, but I'm listening 🤖"
+    ];
+
+    function addMessage(text, type) {
+      const messageDiv = document.createElement("div");
+      messageDiv.classList.add("message", type);
+
+      const p = document.createElement("p");
+      p.textContent = text;
+
+      messageDiv.appendChild(p);
+      chatMessages.appendChild(messageDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function sendMessage() {
+      const text = messageInput.value.trim();
+      if (text === "") return;
+
+      addMessage(text, "sent");
+      messageInput.value = "";
+
+      setTimeout(() => {
+        const reply = botReplies[Math.floor(Math.random() * botReplies.length)];
+        addMessage(reply, "received");
+      }, 1000);
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+
+    messageInput.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    });
+  </script>
+
+</body>
+</html>
